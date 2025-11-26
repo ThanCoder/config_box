@@ -4,5 +4,5 @@
 library;
 
 export 'src/config_box_base.dart';
-
-// TODO: Export any libraries intended for clients of this package.
+export 'src/core/index.dart';
+// TODO: Export eany libraries intended for clients of this package.

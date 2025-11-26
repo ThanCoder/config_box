@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:config_box/src/core/interfaces/config_io_interface.dart';
 
-class ConfigIoFile extends ConfigIoInterface {
-  final String path;
-  ConfigIoFile({required this.path});
+class ConfigIO extends ConfigIoInterface {
+  ConfigIO({required super.source});
+
   @override
   Future<Map<String, dynamic>> load() async {
     if (!_getFile.existsSync()) return {};
@@ -26,5 +26,5 @@ class ConfigIoFile extends ConfigIoInterface {
     await _getFile.delete();
   }
 
-  File get _getFile => File(path);
+  File get _getFile => File(source);
 }

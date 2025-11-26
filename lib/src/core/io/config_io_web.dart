@@ -13,14 +13,13 @@ external void _setItem(JSString key, JSString value);
 @JS('window.localStorage.removeItem')
 external void _removeItem(JSString key);
 
-class ConfigIoWeb extends ConfigIoInterface {
-  final String stroageKey;
-  ConfigIoWeb({required this.stroageKey});
+class ConfigIO extends ConfigIoInterface {
+  ConfigIO({required super.source});
 
   @override
   Future<Map<String, dynamic>> load() async {
     Map<String, dynamic> map = {};
-    final res = _getItem(stroageKey.toJS);
+    final res = _getItem(source.toJS);
     if (res == null) return map;
     try {
       map = jsonDecode(res.toDart);
@@ -33,11 +32,11 @@ class ConfigIoWeb extends ConfigIoInterface {
   @override
   Future<void> save(Map<String, dynamic> map) async {
     final content = jsonEncode(map);
-    _setItem(stroageKey.toJS, content.toJS);
+    _setItem(source.toJS, content.toJS);
   }
 
   @override
   Future<void> clear() async {
-    _removeItem(stroageKey.toJS);
+    _removeItem(source.toJS);
   }
 }
